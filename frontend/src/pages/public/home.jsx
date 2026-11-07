@@ -15,7 +15,9 @@ import {
 import { Link } from "react-router-dom";
 import "./home.css";
 
-const API_URL = "http://localhost:3001/api";
+const API_URL = (
+  import.meta.env.VITE_API_URL || "/api"
+).replace(/\/+$/, "");
 
 function Home() {
   const [announcements, setAnnouncements] = useState([]);

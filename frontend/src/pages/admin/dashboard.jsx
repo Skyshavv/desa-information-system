@@ -11,7 +11,9 @@ import {
 
 import "./dashboard.css";
 
-const API_URL = "http://localhost:3001/api";
+const API_URL = (
+  import.meta.env.VITE_API_URL || "/api"
+).replace(/\/+$/, "");
 
 function Dashboard() {
   const [statistics, setStatistics] = useState({
@@ -31,6 +33,7 @@ function Dashboard() {
         const response = await fetch(
           `${API_URL}/admin/statistics`,
           {
+            method: "GET",
             headers: {
               Authorization: `Bearer ${token}`,
             },
@@ -45,13 +48,12 @@ function Dashboard() {
           );
         }
 
-        setStatistics((prev) => ({
-          ...prev,
-          announcements: result.data.totalAnnouncements,
-          activities: result.data.totalActivities,
-          admins: result.data.totalAdmins,
-          visitors: result.data.totalVisitors,
-        }));
+        setStatistics({
+          announcements: Number(result.data.totalAnnouncements || 0),
+          activities: Number(result.data.totalActivities || 0),
+          visitors: Number(result.data.totalVisitors || 0),
+          admins: Number(result.data.totalAdmins || 0),
+        });
       } catch (error) {
         console.error(
           "Gagal mengambil statistik dashboard:",
@@ -121,9 +123,7 @@ function Dashboard() {
 
               <div>
                 <p>{item.title}</p>
-                <h2>
-                  {loading ? "..." : item.value}
-                </h2>
+                <h2>{loading ? "..." : item.value}</h2>
               </div>
             </div>
           );
