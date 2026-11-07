@@ -1,0 +1,284 @@
+
+.announcements-page {
+  color: #26352c;
+}
+
+.announcements-hero {
+  min-height: 280px;
+  background:
+    linear-gradient(rgba(17, 55, 34, 0.85), rgba(17, 55, 34, 0.85)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1500")
+    center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.announcements-hero span {
+  color: #a7e4b7;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.announcements-hero h1 {
+  color: white;
+  font-size: 40px;
+  margin: 15px 0;
+}
+
+.announcements-hero p {
+  color: #dce9df;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+.announcements-content {
+  padding: 75px 24px;
+  background: #f8faf8;
+  min-height: 500px;
+}
+
+.announcements-container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.announcements-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.announcements-heading h2 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.announcements-heading p {
+  color: #879087;
+  font-size: 13px;
+}
+
+.announcement-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #eaf5ed;
+  color: #28804c;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.announcement-filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.announcement-search {
+  flex: 1;
+  height: 48px;
+  background: white;
+  border: 1px solid #e5ebe6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  color: #9aa39b;
+}
+
+.announcement-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+}
+
+.announcement-filters select {
+  min-width: 180px;
+  padding: 0 14px;
+  border: 1px solid #e5ebe6;
+  border-radius: 8px;
+  background: white;
+  outline: none;
+  color: #4b5563;
+}
+
+.announcements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.public-announcement-card {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 25px;
+  border: 1px solid #e9eee9;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.public-announcement-card:hover {
+  box-shadow: 0 8px 25px rgba(30, 70, 43, 0.07);
+}
+
+.public-announcement-icon {
+  width: 50px;
+  height: 50px;
+  background: #eaf5ed;
+  color: #28804c;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.public-announcement-info {
+  flex: 1;
+}
+
+.public-announcement-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.public-announcement-category {
+  background: #eaf5ed;
+  color: #28804c;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.public-announcement-priority {
+  color: #28804c;
+  font-size: 11px;
+}
+
+.public-announcement-priority.important {
+  color: #d18a24;
+}
+
+.public-announcement-info h3 {
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.public-announcement-info > p {
+  color: #879087;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.public-announcement-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid #edf0ed;
+  margin-top: 17px;
+  padding-top: 15px;
+}
+
+.public-announcement-bottom span,
+.public-announcement-bottom button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+}
+
+.public-announcement-bottom span {
+  color: #9aa39b;
+}
+
+.public-announcement-bottom button {
+  border: none;
+  background: transparent;
+  color: #28804c;
+  font-weight: 600;
+}
+
+.announcement-empty {
+  padding: 60px 20px;
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+  color: #879087;
+}
+
+.announcement-empty svg {
+  color: #a7b8aa;
+  margin-bottom: 15px;
+}
+
+.announcement-empty h3 {
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.announcement-empty p {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .announcements-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .announcement-filters {
+    flex-direction: column;
+  }
+
+  .announcement-filters select {
+    height: 45px;
+  }
+
+  .public-announcement-card {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .public-announcement-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .public-announcement-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .announcements-hero h1 {
+    font-size: 30px;
+  }
+}
+
+.announcement-retry {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #28804c;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.announcement-retry:hover {
+  background: #1f663b;
+}

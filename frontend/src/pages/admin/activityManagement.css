@@ -1,0 +1,302 @@
+.activity-management {
+  padding: 30px;
+  color: #1f2937;
+}
+
+.activity-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.activity-page-heading h1 {
+  font-size: 26px;
+  margin-bottom: 7px;
+}
+
+.activity-page-heading p,
+.activity-table-heading p {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.activity-add-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+  background: #15803d;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.activity-add-button:hover,
+.activity-save-button:hover {
+  background: #166534;
+}
+
+.activity-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.activity-summary > div {
+  background: white;
+  padding: 22px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.activity-summary span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.activity-summary h2 {
+  font-size: 25px;
+  margin-top: 9px;
+}
+
+.activity-table-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.activity-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+}
+
+.activity-table-heading h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.activity-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #9ca3af;
+}
+
+.activity-search input {
+  border: none;
+  outline: none;
+  width: 180px;
+  font-size: 13px;
+}
+
+.activity-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.activity-table th {
+  background: #f8fafc;
+  padding: 15px 18px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.activity-table td {
+  padding: 17px 18px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.activity-table td strong {
+  color: #1f2937;
+}
+
+.activity-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.activity-status.upcoming {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.activity-status.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.activity-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.activity-actions button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-action {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.delete-action {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.activity-empty {
+  text-align: center;
+  padding: 35px !important;
+}
+
+.activity-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 23, 42, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.activity-modal {
+  background: white;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 14px;
+}
+
+.activity-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.activity-modal-heading h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.activity-modal-heading p {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.activity-modal-close {
+  width: 35px;
+  height: 35px;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 8px;
+}
+
+.activity-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.activity-modal label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 7px;
+}
+
+.activity-modal input,
+.activity-modal select,
+.activity-modal textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+  background: white;
+}
+
+.activity-modal input:focus,
+.activity-modal select:focus,
+.activity-modal textarea:focus {
+  border-color: #16a34a;
+}
+
+.activity-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.activity-modal-actions button {
+  padding: 11px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.activity-cancel-button {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.activity-save-button {
+  background: #15803d;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .activity-management {
+    padding: 18px;
+  }
+
+  .activity-page-heading,
+  .activity-table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .activity-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-search {
+    width: 100%;
+  }
+
+  .activity-search input {
+    width: 100%;
+  }
+}

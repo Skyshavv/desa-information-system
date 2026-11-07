@@ -1,0 +1,57 @@
+
+.admin-header {
+  height: 72px;
+  padding: 0 30px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-menu-button,
+.admin-notification {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-menu-button {
+  padding: 8px;
+}
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.admin-notification {
+  padding: 8px;
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #374151;
+}
+
+.admin-user div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.admin-user strong {
+  font-size: 13px;
+}
+
+.admin-user span {
+  font-size: 11px;
+  color: #9ca3af;
+}

@@ -1,0 +1,249 @@
+
+.profile-page {
+  color: #26352c;
+}
+
+.profile-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HERO */
+
+.profile-hero {
+  min-height: 330px;
+  background:
+    linear-gradient(rgba(17, 55, 34, 0.82), rgba(17, 55, 34, 0.82)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600")
+    center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 24px;
+}
+
+.profile-hero-content {
+  max-width: 750px;
+  color: white;
+}
+
+.profile-hero-content span {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a7e4b7;
+  font-weight: 700;
+}
+
+.profile-hero-content h1 {
+  font-size: clamp(30px, 4vw, 45px);
+  margin: 20px 0;
+  line-height: 1.25;
+}
+
+.profile-hero-content p {
+  color: #dce9df;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* INTRODUCTION */
+
+.profile-section {
+  padding: 85px 24px;
+}
+
+.profile-introduction {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.profile-image {
+  height: 390px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-label {
+  color: #28804c;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.profile-description h2 {
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.profile-description p {
+  font-size: 14px;
+  color: #7b887e;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.profile-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #28804c;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+/* HISTORY */
+
+.history-section {
+  background: #f3f8f4;
+  padding: 65px 24px;
+}
+
+.history-container {
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+.history-icon,
+.vision-icon {
+  width: 55px;
+  height: 55px;
+  background: #e3f2e7;
+  color: #28804c;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.history-container h2 {
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.history-container p {
+  max-width: 850px;
+  color: #7b887e;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* VISION MISSION */
+
+.vision-section {
+  padding: 85px 24px;
+}
+
+.profile-section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.profile-section-heading h2 {
+  font-size: 30px;
+  margin: 13px 0;
+}
+
+.profile-section-heading p {
+  font-size: 13px;
+  color: #879087;
+}
+
+.vision-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.vision-card {
+  border: 1px solid #e8eee9;
+  border-radius: 13px;
+  padding: 30px;
+}
+
+.vision-card h3 {
+  font-size: 20px;
+  margin: 20px 0 12px;
+}
+
+.vision-card p,
+.vision-card li {
+  color: #7b887e;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.vision-card ul {
+  padding-left: 20px;
+}
+
+/* VILLAGE INFORMATION */
+
+.village-information {
+  background: #f7faf7;
+  padding: 75px 24px;
+}
+
+.village-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.village-info-card {
+  text-align: center;
+  padding: 30px;
+  background: white;
+  border: 1px solid #e8eee9;
+  border-radius: 12px;
+}
+
+.village-info-card svg {
+  color: #28804c;
+  margin-bottom: 12px;
+}
+
+.village-info-card h3 {
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.village-info-card p {
+  color: #879087;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .profile-introduction {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .profile-image {
+    height: 260px;
+  }
+
+  .vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .village-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-container {
+    flex-direction: column;
+  }
+}
