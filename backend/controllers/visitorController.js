@@ -17,8 +17,9 @@ const recordVisitor = async (req, res) => {
     }
 
     await db.query(
-      `INSERT IGNORE INTO visitor_logs (visitor_id)
-       VALUES (?)`,
+      `INSERT INTO visitor_logs (visitor_id)
+       VALUES ($1)
+       ON CONFLICT (visitor_id) DO NOTHING`,
       [visitorId]
     );
 

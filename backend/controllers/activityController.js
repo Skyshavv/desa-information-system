@@ -58,7 +58,7 @@ ${escapeHtml(activity.description)}
 // Mengambil seluruh kegiatan
 const getAllActivities = async (req, res) => {
   try {
-    const [activities] = await db.query(`
+    const result = await db.query(`
       SELECT
         id,
         admin_id,
@@ -67,8 +67,8 @@ const getAllActivities = async (req, res) => {
         description,
         location,
         image,
-        DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
-        DATE_FORMAT(end_date, '%Y-%m-%d') AS end_date,
+        TO_CHAR(start_date, 'YYYY-MM-DD') AS start_date,
+        TO_CHAR(end_date, 'YYYY-MM-DD') AS end_date,
         status,
         created_at,
         updated_at
@@ -78,7 +78,7 @@ const getAllActivities = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      data: activities,
+      data: result.rows,
     });
   } catch (error) {
     console.error("Gagal mengambil kegiatan:", error);
@@ -102,7 +102,6 @@ const createActivity = async (req, res) => {
       status,
     } = req.body;
 
-    // Validasi input
     if (!title || !category || !description || !location || !date) {
       return res.status(400).json({
         success: false,
@@ -128,7 +127,7 @@ const createActivity = async (req, res) => {
     }
 
     // Simpan kegiatan ke database
-    const [result] = await db.query(
+    const result = await db.query(
       `INSERT INTO activities
        (
          admin_id,
@@ -139,7 +138,8 @@ const createActivity = async (req, res) => {
          start_date,
          status
        )
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
+       RETURNING id`,
       [
         req.admin?.id || null,
         title,
@@ -165,7 +165,7 @@ const createActivity = async (req, res) => {
       success: true,
       message: "Kegiatan berhasil ditambahkan.",
       data: {
-        id: result.insertId,
+        id: result.rows[0].id,
       },
     });
   } catch (error) {
@@ -201,7 +201,6 @@ const updateActivity = async (req, res) => {
 
     const dbStatus = statusMap[status];
 
-    // Validasi input
     if (
       !title ||
       !category ||
@@ -217,12 +216,12 @@ const updateActivity = async (req, res) => {
     }
 
     // Periksa apakah kegiatan tersedia
-    const [existing] = await db.query(
-      "SELECT id FROM activities WHERE id = ?",
+    const existing = await db.query(
+      "SELECT id FROM activities WHERE id = $1",
       [id]
     );
 
-    if (existing.length === 0) {
+    if (existing.rows.length === 0) {
       return res.status(404).json({
         success: false,
         message: "Kegiatan tidak ditemukan.",
@@ -233,13 +232,13 @@ const updateActivity = async (req, res) => {
     await db.query(
       `UPDATE activities
        SET
-         title = ?,
-         category = ?,
-         description = ?,
-         location = ?,
-         start_date = ?,
-         status = ?
-       WHERE id = ?`,
+         title = $1,
+         category = $2,
+         description = $3,
+         location = $4,
+         start_date = $5,
+         status = $6
+       WHERE id = $7`,
       [
         title,
         category,
@@ -270,12 +269,12 @@ const deleteActivity = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const [result] = await db.query(
-      "DELETE FROM activities WHERE id = ?",
+    const result = await db.query(
+      "DELETE FROM activities WHERE id = $1",
       [id]
     );
 
-    if (result.affectedRows === 0) {
+    if (result.rowCount === 0) {
       return res.status(404).json({
         success: false,
         message: "Kegiatan tidak ditemukan.",

@@ -1,3 +1,4 @@
+
 const {
   sendTelegramMessage,
 } = require("../services/telegramService");
@@ -15,14 +16,14 @@ const escapeHtml = (text = "") => {
 // Mengambil semua pengumuman untuk admin
 const getAllAnnouncements = async (req, res) => {
   try {
-    const [rows] = await db.query(
+    const result = await db.query(
       `SELECT * FROM announcements
        ORDER BY created_at DESC`
     );
 
     res.json({
       success: true,
-      data: rows,
+      data: result.rows,
     });
   } catch (error) {
     console.error("Get announcements error:", error);
@@ -46,7 +47,6 @@ const createAnnouncement = async (req, res) => {
       date,
     } = req.body;
 
-    // Validasi input
     if (!title || !category || !description || !date) {
       return res.status(400).json({
         success: false,
@@ -71,7 +71,6 @@ const createAnnouncement = async (req, res) => {
       });
     }
 
-    // Validasi format tanggal YYYY-MM-DD
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       return res.status(400).json({
         success: false,
@@ -82,7 +81,7 @@ const createAnnouncement = async (req, res) => {
     const publishedAt =
       announcementStatus === "published" ? new Date() : null;
 
-    const [result] = await db.query(
+    const result = await db.query(
       `INSERT INTO announcements
        (
          admin_id,
@@ -94,7 +93,8 @@ const createAnnouncement = async (req, res) => {
          status,
          published_at
        )
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       RETURNING id`,
       [
         req.admin.id,
         title,
@@ -106,11 +106,11 @@ const createAnnouncement = async (req, res) => {
         publishedAt,
       ]
     );
-    
-// Kirim notifikasi jika pengumuman langsung diterbitkan dan prioritasnya Penting
-if (announcementStatus === "published") {
-  try {
-   const message = `
+
+    // Kirim notifikasi jika pengumuman diterbitkan
+    if (announcementStatus === "published") {
+      try {
+        const message = `
 <b>📢 PENGUMUMAN PENTING</b>
 
 <b>${escapeHtml(title)}</b>
@@ -123,20 +123,19 @@ ${escapeHtml(description)}
 <i>Informasi resmi dari Sistem Informasi Desa.</i>
 `;
 
-await sendTelegramMessage(message);
-
-    await sendTelegramMessage(message);
-  } catch (telegramError) {
-    console.error(
-      "Pengumuman tersimpan, tetapi notifikasi Telegram gagal dikirim."
-    );
-  }
-}
+        await sendTelegramMessage(message);
+      } catch (telegramError) {
+        console.error(
+          "Pengumuman tersimpan, tetapi notifikasi Telegram gagal dikirim.",
+          telegramError
+        );
+      }
+    }
 
     res.status(201).json({
       success: true,
       message: "Pengumuman berhasil ditambahkan.",
-      id: result.insertId,
+      id: result.rows[0].id,
     });
   } catch (error) {
     console.error("Create announcement error:", error);
@@ -162,7 +161,6 @@ const updateAnnouncement = async (req, res) => {
       date,
     } = req.body;
 
-    // Validasi input
     if (!title || !category || !description || !date) {
       return res.status(400).json({
         success: false,
@@ -187,44 +185,44 @@ const updateAnnouncement = async (req, res) => {
       });
     }
 
-    // Periksa apakah pengumuman tersedia
-    const [existing] = await db.query(
-  `SELECT id, title, category, description, priority, status, published_at
-   FROM announcements
-   WHERE id = ?`,
-  [id]
-);
+    // Memeriksa apakah pengumuman tersedia
+    const existing = await db.query(
+      `SELECT id, title, category, description,
+              priority, status, published_at
+       FROM announcements
+       WHERE id = $1`,
+      [id]
+    );
 
-    if (existing.length === 0) {
+    if (existing.rows.length === 0) {
       return res.status(404).json({
         success: false,
         message: "Pengumuman tidak ditemukan.",
       });
     }
 
-    const previousAnnouncement = existing[0];
+    const previousAnnouncement = existing.rows[0];
 
-const shouldSendTelegram =
-  status === "published" &&
-  previousAnnouncement.status !== "published";
+    const shouldSendTelegram =
+      status === "published" &&
+      previousAnnouncement.status !== "published";
 
-    // Atur waktu publikasi
     const publishedAt =
       status === "draft"
         ? null
-        : existing[0].published_at || new Date();
+        : previousAnnouncement.published_at || new Date();
 
     await db.query(
       `UPDATE announcements
        SET
-         title = ?,
-         category = ?,
-         description = ?,
-         announcement_date = ?,
-         priority = ?,
-         status = ?,
-         published_at = ?
-       WHERE id = ?`,
+         title = $1,
+         category = $2,
+         description = $3,
+         announcement_date = $4,
+         priority = $5,
+         status = $6,
+         published_at = $7
+       WHERE id = $8`,
       [
         title,
         category,
@@ -237,29 +235,31 @@ const shouldSendTelegram =
       ]
     );
 
-    // Kirim notifikasi jika pengumuman baru berubah menjadi Published + Penting
-if (shouldSendTelegram) {
-  try {
-    const message = `
+    // Kirim notifikasi jika pengumuman berubah menjadi published
+    if (shouldSendTelegram) {
+      try {
+        const message = `
 <b>📢 PENGUMUMAN PENTING</b>
 
-<b>${title}</b>
+<b>${escapeHtml(title)}</b>
 
-📂 Kategori: ${category}
-📅 Tanggal: ${date}
+📂 Kategori: ${escapeHtml(category)}
+📅 Tanggal: ${escapeHtml(date)}
 
-${description}
+${escapeHtml(description)}
 
 <i>Informasi resmi dari Sistem Informasi Desa.</i>
-    `;
+`;
 
-    await sendTelegramMessage(message);
-  } catch (telegramError) {
-    console.error(
-      "Pengumuman berhasil diperbarui, tetapi notifikasi Telegram gagal dikirim."
-    );
-  }
-}
+        await sendTelegramMessage(message);
+      } catch (telegramError) {
+        console.error(
+          "Pengumuman berhasil diperbarui, tetapi notifikasi Telegram gagal dikirim.",
+          telegramError
+        );
+      }
+    }
+
     res.json({
       success: true,
       message: "Pengumuman berhasil diperbarui.",
@@ -279,12 +279,12 @@ const deleteAnnouncement = async (req, res) => {
   try {
     const { id } = req.params;
 
-    const [result] = await db.query(
-      "DELETE FROM announcements WHERE id = ?",
+    const result = await db.query(
+      "DELETE FROM announcements WHERE id = $1",
       [id]
     );
 
-    if (result.affectedRows === 0) {
+    if (result.rowCount === 0) {
       return res.status(404).json({
         success: false,
         message: "Pengumuman tidak ditemukan.",

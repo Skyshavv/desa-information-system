@@ -1,8 +1,10 @@
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
 const db = require("./config/database");
+
 const authRoutes = require("./routes/authRoutes");
 const announcementRoutes = require("./routes/announcementRoutes");
 const publicAnnouncementRoutes = require("./routes/publicAnnouncementRoutes");
@@ -13,22 +15,43 @@ const visitorRoutes = require("./routes/visitorRoutes");
 
 const app = express();
 
-// Middleware
+// ================================
+// MIDDLEWARE
+// ================================
+
 app.use(cors());
 app.use(express.json());
-
 app.use(express.urlencoded({ extended: true }));
-app.use("/api/admin/announcements", announcementRoutes);
-app.use("/api/announcements", publicAnnouncementRoutes);
-app.use("/api/admin/activities", activityRoutes);
-app.use("/api/activities", publicActivityRoutes);
-app.use("/api/admin/statistics", statisticsRoutes);
-app.use("/api/visitors", visitorRoutes);
 
-// Routes
+// ================================
+// ROUTES
+// ================================
+
+// Authentication
 app.use("/api/auth", authRoutes);
 
-// Test API
+// Admin announcements
+app.use("/api/admin/announcements", announcementRoutes);
+
+// Public announcements
+app.use("/api/announcements", publicAnnouncementRoutes);
+
+// Admin activities
+app.use("/api/admin/activities", activityRoutes);
+
+// Public activities
+app.use("/api/activities", publicActivityRoutes);
+
+// Admin statistics
+app.use("/api/admin/statistics", statisticsRoutes);
+
+// Visitor tracking
+app.use("/api/visitors", visitorRoutes);
+
+// ================================
+// TEST API
+// ================================
+
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -36,19 +59,28 @@ app.get("/", (req, res) => {
   });
 });
 
+// ================================
+// TEST DATABASE (SUPABASE)
+// ================================
+
 app.get("/api/test-db", async (req, res) => {
   try {
-    const [tables] = await db.query("SHOW TABLES");
+    const result = await db.query(`
+      SELECT table_name
+      FROM information_schema.tables
+      WHERE table_schema = 'public'
+      AND table_type = 'BASE TABLE'
+      ORDER BY table_name
+    `);
 
     res.json({
       success: true,
-      message: "Koneksi database berhasil!",
-      database: process.env.DB_NAME,
-      total_tables: tables.length,
-      tables,
+      message: "Koneksi database Supabase berhasil!",
+      total_tables: result.rows.length,
+      tables: result.rows.map((row) => row.table_name),
     });
   } catch (error) {
-    console.error(error);
+    console.error("Database error:", error);
 
     res.status(500).json({
       success: false,
@@ -58,8 +90,25 @@ app.get("/api/test-db", async (req, res) => {
   }
 });
 
+// ================================
+// GLOBAL ERROR HANDLER
+// ================================
+
+app.use((err, req, res, next) => {
+  console.error("Server error:", err);
+
+  res.status(500).json({
+    success: false,
+    message: "Terjadi kesalahan pada server.",
+  });
+});
+
+// ================================
+// SERVER
+// ================================
+
 const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
-  console.log(`Backend berjalan di http://localhost:${PORT}`);
+  console.log(`Server berjalan pada port ${PORT}`);
 });

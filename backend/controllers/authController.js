@@ -1,3 +1,4 @@
+
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const db = require("../config/database");
@@ -14,21 +15,21 @@ const loginAdmin = async (req, res) => {
     }
 
     // Mencari admin berdasarkan username atau email
-    const [admins] = await db.query(
+    const result = await db.query(
       `SELECT * FROM admins
-       WHERE username = ? OR email = ?
+       WHERE username = $1 OR email = $1
        LIMIT 1`,
-      [username, username]
+      [username]
     );
 
-    if (admins.length === 0) {
+    if (result.rows.length === 0) {
       return res.status(401).json({
         success: false,
         message: "Username atau password salah.",
       });
     }
 
-    const admin = admins[0];
+    const admin = result.rows[0];
 
     // Memeriksa password dengan bcrypt
     const passwordMatch = await bcrypt.compare(

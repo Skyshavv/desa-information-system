@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const bcrypt = require("bcryptjs");
@@ -14,12 +15,12 @@ async function createAdmin() {
       throw new Error("Konfigurasi akun admin belum lengkap di .env");
     }
 
-    const [existing] = await db.query(
-      "SELECT id FROM admins WHERE username = ? OR email = ?",
+    const existing = await db.query(
+      "SELECT id FROM admins WHERE username = $1 OR email = $2",
       [username, email]
     );
 
-    if (existing.length > 0) {
+    if (existing.rows.length > 0) {
       console.log("Admin dengan username atau email tersebut sudah ada.");
       return;
     }
@@ -28,7 +29,7 @@ async function createAdmin() {
 
     await db.query(
       `INSERT INTO admins (name, username, email, password)
-       VALUES (?, ?, ?, ?)`,
+       VALUES ($1, $2, $3, $4)`,
       [name, username, email, hashedPassword]
     );
 
