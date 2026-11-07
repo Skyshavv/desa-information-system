@@ -1,6 +1,9 @@
 
-const API_URL = "http://localhost:3001/api";
+const API_URL = (
+  import.meta.env.VITE_API_URL || "http://localhost:3001/api"
+).replace(/\/+$/, "");
 
+// Fungsi login admin
 export async function loginAdmin(username, password) {
   const response = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
@@ -23,17 +26,14 @@ export async function loginAdmin(username, password) {
 export async function apiRequest(endpoint, options = {}) {
   const token = sessionStorage.getItem("token");
 
-  const response = await fetch(
-    `http://localhost:3001/api${endpoint}`,
-    {
-      ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        ...options.headers,
-      },
-    }
-  );
+  const response = await fetch(`${API_URL}${endpoint}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
+  });
 
   const data = await response.json();
 
