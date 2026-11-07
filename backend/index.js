@@ -107,8 +107,14 @@ app.use((err, req, res, next) => {
 // SERVER
 // ================================
 
-const PORT = process.env.PORT || 3001;
+// Menjalankan server secara lokal
+if (require.main === module) {
+  const PORT = process.env.PORT || 3001;
 
-app.listen(PORT, () => {
-  console.log(`Server berjalan pada port ${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`Server berjalan pada port ${PORT}`);
+  });
+}
+
+// Export Express app untuk Netlify Functions
+module.exports = app;

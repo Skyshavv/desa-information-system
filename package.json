@@ -1,0 +1,23 @@
+{
+  "name": "desa-information-system",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Skyshavv/desa-information-system.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Skyshavv/desa-information-system/issues"
+  },
+  "homepage": "https://github.com/Skyshavv/desa-information-system#readme",
+  "description": "",
+  "dependencies": {
+    "serverless-http": "^4.0.0"
+  }
+}
