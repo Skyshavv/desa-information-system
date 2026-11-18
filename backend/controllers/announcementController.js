@@ -124,10 +124,12 @@ ${escapeHtml(description)}
 `;
 
         await sendTelegramMessage(message);
+
+        console.log("Notifikasi pengumuman berhasil dikirim.");
       } catch (telegramError) {
         console.error(
           "Pengumuman tersimpan, tetapi notifikasi Telegram gagal dikirim.",
-          telegramError
+          telegramError.response?.data || telegramError.message
         );
       }
     }
@@ -137,6 +139,7 @@ ${escapeHtml(description)}
       message: "Pengumuman berhasil ditambahkan.",
       id: result.rows[0].id,
     });
+
   } catch (error) {
     console.error("Create announcement error:", error);
 
@@ -161,6 +164,7 @@ const updateAnnouncement = async (req, res) => {
       date,
     } = req.body;
 
+    // Validasi input
     if (!title || !category || !description || !date) {
       return res.status(400).json({
         success: false,
@@ -168,8 +172,10 @@ const updateAnnouncement = async (req, res) => {
       });
     }
 
+    const announcementPriority = priority || "Normal";
+
     if (
-      !["Normal", "Penting"].includes(priority || "Normal") ||
+      !["Normal", "Penting"].includes(announcementPriority) ||
       !["draft", "published"].includes(status)
     ) {
       return res.status(400).json({
@@ -203,16 +209,14 @@ const updateAnnouncement = async (req, res) => {
 
     const previousAnnouncement = existing.rows[0];
 
-    const shouldSendTelegram =
-      status === "published" &&
-      previousAnnouncement.status !== "published";
-
+    // Mempertahankan tanggal publikasi sebelumnya
     const publishedAt =
       status === "draft"
         ? null
         : previousAnnouncement.published_at || new Date();
 
-    await db.query(
+    // Memperbarui data di database Supabase
+    const result = await db.query(
       `UPDATE announcements
        SET
          title = $1,
@@ -222,48 +226,75 @@ const updateAnnouncement = async (req, res) => {
          priority = $5,
          status = $6,
          published_at = $7
-       WHERE id = $8`,
+       WHERE id = $8
+       RETURNING *`,
       [
         title,
         category,
         description,
         date,
-        priority || "Normal",
+        announcementPriority,
         status,
         publishedAt,
         id,
       ]
     );
 
-    // Kirim notifikasi jika pengumuman berubah menjadi published
-    if (shouldSendTelegram) {
+    const announcement = result.rows[0];
+
+    // Status notifikasi Telegram
+    let telegramStatus = "not_sent";
+
+    // Kirim notifikasi setiap kali pengumuman berstatus published diedit
+    if (status === "published") {
       try {
         const message = `
-<b>📢 PENGUMUMAN PENTING</b>
+<b>🔔 PEMBARUAN PENGUMUMAN DESA</b>
 
-<b>${escapeHtml(title)}</b>
+Admin telah memperbarui informasi pengumuman.
 
-📂 Kategori: ${escapeHtml(category)}
-📅 Tanggal: ${escapeHtml(date)}
+<b>${escapeHtml(announcement.title)}</b>
 
-${escapeHtml(description)}
+📂 <b>Kategori:</b> ${escapeHtml(announcement.category)}
+📅 <b>Tanggal:</b> ${escapeHtml(date)}
+⚡ <b>Prioritas:</b> ${escapeHtml(announcement.priority)}
 
-<i>Informasi resmi dari Sistem Informasi Desa.</i>
+<b>Deskripsi:</b>
+${escapeHtml(announcement.description)}
+
+<i>Silakan kunjungi website Sistem Informasi Desa untuk melihat informasi selengkapnya.</i>
 `;
 
         await sendTelegramMessage(message);
+
+        telegramStatus = "sent";
+
+        console.log(
+          "Notifikasi pembaruan pengumuman berhasil dikirim."
+        );
+
       } catch (telegramError) {
+        telegramStatus = "failed";
+
         console.error(
-          "Pengumuman berhasil diperbarui, tetapi notifikasi Telegram gagal dikirim.",
-          telegramError
+          "Pengumuman berhasil diperbarui, tetapi notifikasi Telegram gagal dikirim:",
+          telegramError.response?.data || telegramError.message
         );
       }
     }
 
-    res.json({
+    return res.json({
       success: true,
-      message: "Pengumuman berhasil diperbarui.",
+      message:
+        telegramStatus === "sent"
+          ? "Pengumuman berhasil diperbarui dan notifikasi Telegram terkirim."
+          : telegramStatus === "failed"
+          ? "Pengumuman berhasil diperbarui, tetapi notifikasi Telegram gagal dikirim."
+          : "Pengumuman berhasil diperbarui. Notifikasi tidak dikirim karena status masih draft.",
+      data: announcement,
+      telegram_notification: telegramStatus,
     });
+
   } catch (error) {
     console.error("Update announcement error:", error);
 
@@ -295,6 +326,7 @@ const deleteAnnouncement = async (req, res) => {
       success: true,
       message: "Pengumuman berhasil dihapus.",
     });
+
   } catch (error) {
     console.error("Delete announcement error:", error);
 
